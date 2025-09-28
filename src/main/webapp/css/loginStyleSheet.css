@@ -1,0 +1,286 @@
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+	font-family: 'poppins', sans-serif;
+}
+
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	background: linear-gradient(90deg, #e2e2e2, #c9d6ff);
+}
+
+/*   LOGIN PAGE   */
+
+
+.container {
+	position: relative;
+	display: flex;
+	width: 850px;
+	height: 550px;
+	overflow: hidden;
+	background: #fff;
+	border: none;
+	border-radius: 15px;
+}
+
+.back-btn{
+  position: fixed;
+  top: 15px;      
+  left: 15px;
+  background: rgba(0, 0, 0, 0.1);
+  border: none;
+  color: #777;    
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.back-btn:hover {
+  border-color: #4CAF50;                   
+  color: #ff4d4d;                       
+  box-shadow: 0 4px 12px #ff4d4d;
+}
+
+.index-btn{
+  position: fixed;
+  top: 15px;      
+  right: 15px;
+  background: rgba(0, 0, 0, 0.1);
+  border: none;
+  color: #777;    
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.index-btn:hover {
+  border-color: #4CAF50;                   
+  color: #ff4d4d;                       
+  box-shadow: 0 4px 12px #ff4d4d;
+}
+
+.login-form.user {
+	right: 0;
+}
+
+.container.active .login-form.user {
+	right: 100%;
+}
+
+.login-form.admin {
+	left: 100%;
+}
+
+.container.active .login-form.admin {
+	left: 0;
+}
+
+form h2 {
+	font-size: 36px;
+	font-weight: 400px;
+	text-align: center;
+	color: #ff4d4d;
+}
+
+.login-form {
+	position: absolute;
+	text-align: center;
+	height: 100%;
+	display: block;
+	width: 50%;
+	border-radius: 15px;
+	background-color: #fff;
+	margin: auto;
+	padding: 50px 10px ;
+	z-index: 1;
+	transition: .6s ease-in-out .4s;
+}
+.login-form.user .details{
+	margin-bottom: 20px;
+}
+
+form input {
+	font-size: 15px;
+	background: transparent;
+	height: 40px;
+	width: 93%;
+	color: #777;
+	padding: 0px 15px 0px 13px;
+	margin-bottom: 10px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	outline: none;
+    transition: 0.3s;
+}
+
+form input:focus{
+	color: #777;
+	border:none;
+	border-color: orange;
+	 box-shadow: 0 0 8px #ff4d4d;
+}
+
+
+.details {
+	margin: 25px 0 0 0;
+	padding: 20px 20px 20px 20px;
+	align-items: center;
+}
+
+.forget-box a {
+	color: orange;
+	text-decoration: none;
+}
+
+.forget-box {
+	margin: -10px 0 10px 0;
+}
+
+ p{	
+ 	text-align:center;
+	padding:10px;
+	color: #678;
+	font-size: 15px;
+}
+.invalid-login-msg{
+	font-size:15px;
+	color:red;
+	display: flex;
+	padding:10px;
+	justify-content: center;
+}
+
+.error-msg {
+	padding-left:15px;
+	font-size:12px;
+	display: flex;
+}
+
+.input-box {
+	margin: 20px 0 20px 0;
+}
+
+.toggle-box {
+	position: absolute;
+	height: 100%;
+	display: block;
+	width: 100%;
+	border: none;
+	border-radius: 15px;
+	padding-left: 10px;
+}
+
+.toggle-box::before {
+	content: '';
+	position: absolute;
+	left: -250%;
+	width: 300%;
+	height: 100%;
+	background: linear-gradient(135deg, #b22222, #ff4d4d);
+	border-radius: 150px;
+	z-index: 2;
+	transition: 1.2s ease-in-out;
+}
+
+.toggle-box p{
+	color: #fff;
+}
+
+.toggle-pannel {
+	position: absolute;
+	height: 100%;
+	width: 50%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: #fff;
+	z-index: 2;
+	transition: .6s ease-in-out .4s;
+}
+
+.container.active .toggle-box::before {
+	left: 50%;
+}
+
+.toggle-pannel.toggle-left {
+	left: 0;
+}
+
+.container.active .toggle-pannel.toggle-left {
+	left: -50%;
+}
+
+.toggle-pannel.toggle-right {
+	right: -50%;
+}
+
+.container.active .toggle-pannel.toggle-right {
+	right: 0;
+}
+
+button.btn {
+	margin-top: 30px;
+	width: 100px;
+	height: 45px;
+	color: #fff;
+	background: transparent;
+	border: 2px solid #fff;
+	border-radius: 15px;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+button.btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.login-btn {
+	position: relative;
+	height: 40px;
+	width: 93%;
+	background: linear-gradient(135deg, #b22222, #ff4d4d);
+	border-radius: 8px;
+	border: none;
+	box-shadow: 0 0 10px rgb(0, 0, 0, .1);
+	cursor: pointer;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 600px;
+	transition: 0.3s;
+	padding: 10px;
+	margin-bottom:15px;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+
+   	/* 	REGISTER   */
+
+.register-form{
+	text-align: center;
+	display: block;
+	width: 600px;
+	border-radius: 20px;
+	background-color: #fff;
+	margin:30px;
+	padding: 50px 0 30px 0;
+}
+
+.register-form .details{
+	margin: 0;
+	padding: 30px;
+}
+
