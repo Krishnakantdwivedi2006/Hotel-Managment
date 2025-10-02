@@ -1,7 +1,8 @@
+
 package com.kk;
-
-
 import javax.servlet.http.*;
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
 import javax.servlet.annotation.*;
 import java.io.*;
 import java.util.*;
@@ -35,10 +36,20 @@ public class CartSyncServlet extends HttpServlet {
             item.put("qty", String.valueOf(obj.getInt("quantity")));
             cartItems.add(item);
         }
+       
 
         session.setAttribute("cartItems", cartItems);
 
         response.setContentType("application/json");
         response.getWriter().write("{\"status\":\"success\"}");
+        RequestDispatcher rd =request.getRequestDispatcher("cart.jsp");
+        	try {
+				rd.forward(request, response);
+			} catch (ServletException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
     }
 }
+

@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
+
 <html>
 <head>
 <meta charset="UTF-8">
@@ -12,9 +12,7 @@
   <button onclick="window.history.back()" class="back-btn">
        <i class="fas fa-arrow-left"></i>
     </button>
-    <button onclick="window.location.href='index.jsp'" class="index-btn">
-       
-    </button>
+    
 <div class ="container">
 
 <div class="toggle-box">
@@ -35,7 +33,7 @@
 
 <div class ="login-form user">
 
-<form action="UserLoginServlet" method="post" name = "user-form" class="user-form" onsubmit="return validateForm()">
+<form action="UserLoginServlet" method="POST" name = "user-form" class="user-form" onsubmit="return validateForm()">
 
 <h2>User Login</h2>
 
@@ -78,6 +76,7 @@ if(unregistered_user!=null){
 
 <div class = "forget-box">
 <p >Don't have account? <a  href = "register.jsp">Register</a></p>
+<p ><a  href = "index.jsp" style="color:#aaa; font-weight: 600">Explore as guest</a></p>
 </div>
 </form>
 

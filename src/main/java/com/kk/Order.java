@@ -8,10 +8,10 @@ public class Order {
     private int orderId;
     private int tableNo;
     private String username;
-    private String paymentMethod;
-    private long mobile;
+    private String paymentMethod, customer_name;
+    private BigDecimal mobile;
     private Timestamp orderDate;
-    private BigDecimal total;
+    private double total;
     private List<OrderItem> items;
 
     // ---- Getters ----
@@ -31,7 +31,7 @@ public class Order {
         return paymentMethod;
     }
 
-    public long getMobile() {
+    public BigDecimal getMobile() {
         return mobile;
     }
 
@@ -39,7 +39,7 @@ public class Order {
         return orderDate;
     }
 
-    public BigDecimal getTotal() {
+    public double getTotal() {
         return total;
     }
 
@@ -54,7 +54,15 @@ public class Order {
     public void setTableNo(int tableNo) {
         this.tableNo = tableNo;
     }
-
+    
+    public void setCustomer_name(String customer_name) {
+    	this.customer_name = customer_name ;
+    }
+    
+    public String getCustomer_name() {
+    return customer_name ;
+    }
+    
     public void setUsername(String username) {
         this.username = username;
     }
@@ -63,7 +71,7 @@ public class Order {
         this.paymentMethod = paymentMethod;
     }
 
-    public void setMobile(long mobile) {
+    public void setMobile(BigDecimal mobile) {
         this.mobile = mobile;
     }
 
@@ -71,7 +79,7 @@ public class Order {
         this.orderDate = orderDate;
     }
 
-    public void setTotal(BigDecimal total) {
+    public void setTotal(double total) {
         this.total = total;
     }
 
@@ -79,8 +87,9 @@ public class Order {
         this.items = items;
     }
 
-    // Optional: formatted date method (if formatting is needed)
     public String getFormattedDate() {
         return (orderDate != null) ? orderDate.toString() : null;
     }
+
+	
 }

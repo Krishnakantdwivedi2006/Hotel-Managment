@@ -14,11 +14,11 @@ public class DeleteItems extends HttpServlet {
     
 	private static final long serialVersionUID = 1L;
 
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		RequestDispatcher rd;
 		int id = Integer.parseInt(request.getParameter("id"));
-        
-        if (DAO.deleteItem(id)) {
+        boolean itemDeleted=  DAO.deleteItem(id);
+        if (itemDeleted) {
         	request.setAttribute("Message", "Item deleted sucessfully ");
         	rd = request.getRequestDispatcher("list-items.jsp");
     		 rd.include(request, response);

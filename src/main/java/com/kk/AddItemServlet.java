@@ -40,10 +40,12 @@ public class AddItemServlet extends HttpServlet {
         if (DAO.addItem(item)) {
             request.setAttribute("Message", "Item added successfully");
             rd = request.getRequestDispatcher("add-item.jsp");
+            rd.forward(request, response);
         } else {
             request.setAttribute("errorMessage", "* Failed to add item");
             rd = request.getRequestDispatcher("add-item.jsp");
+            rd.forward(request, response);
         }
-        rd.forward(request, response);
+        
     }
 }

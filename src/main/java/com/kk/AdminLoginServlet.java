@@ -29,8 +29,9 @@ public class AdminLoginServlet extends HttpServlet {
         	adminSession = request.getSession(false);
         	adminSession.setAttribute("adminId", adminId);
         	adminSession.setAttribute("adminPassword", adminPassword);
-        	rd= request.getRequestDispatcher("admin-page.jsp");
-        	rd.forward(request, response);
+//        	rd = request.getRequestDispatcher("admin-page.jsp");
+//            rd.forward(request, response);
+        	response.sendRedirect("admin-page.jsp");
         	         	
         	} else {
         		request.setAttribute("admin-errorMessage", "* Invalid adminId or password");

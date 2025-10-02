@@ -1,6 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
@@ -38,6 +37,8 @@ HttpSession userSession = request.getSession(false);
         <p>We appreciate your patience, please wait for while, your order is getting ready! 🍽️</p>
         <p style ="color:orange;">😊 Please visit us again! <%= fullname %> 😊</p>
         <div id="timer" class = "timer">Your order will be ready in </div>
+        
+       <a href="index.jsp" class="add-more-btn">Explore More</a> 
         
     </div>
   

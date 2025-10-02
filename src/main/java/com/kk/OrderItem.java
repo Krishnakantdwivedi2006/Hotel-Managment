@@ -1,11 +1,13 @@
 package com.kk;
 
+import java.math.BigDecimal;
+
 public class OrderItem {
     private int itemId ;
     private int orderId;
     private int productId;
     private String name, image;
-    private double price;
+    private BigDecimal price;
     private int quantity;
 
     // Getters & Setters
@@ -41,12 +43,12 @@ public class OrderItem {
         this.name = name;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setPrice(BigDecimal price) {
+        this.price = price ;
     }
 
     public int getQuantity() {

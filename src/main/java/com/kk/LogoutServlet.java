@@ -18,9 +18,12 @@ public class LogoutServlet extends HttpServlet {
 
 	    if (userSession != null) {
 	    	userSession.invalidate();
+	    	 
 	     }
-	    response.sendRedirect("index.jsp");
-	}
+	    
+	    response.setStatus(HttpServletResponse.SC_OK);
+	   
+	    }
 
 	
 	 protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

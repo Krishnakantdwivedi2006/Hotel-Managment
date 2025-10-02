@@ -1,7 +1,8 @@
 package com.kk;
 
 import java.io.IOException;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -36,7 +37,7 @@ public class UserLoginServlet extends HttpServlet {
                 if (mobile.equals(user.get("mobile")) &&
                     username.equals(user.get("username")) &&
                     password.equals(user.get("password"))) {
-
+                	
                     fullname = user.get("fullname");
                     userSession.setAttribute("fullname", fullname);
                     userSession.setAttribute("username", username);
@@ -48,13 +49,13 @@ public class UserLoginServlet extends HttpServlet {
             }
 
             if (loginSuccess) {
-                dispatcher = request.getRequestDispatcher("index.jsp");
+                response.sendRedirect("index.jsp");
+                return;
             } else {
                 request.setAttribute("errorMessage", "* Invalid username or password");
                 dispatcher = request.getRequestDispatcher("login.jsp");
-            }
-
-            dispatcher.forward(request, response);
+                dispatcher.forward(request, response);
+            }            
 
         } catch (Exception e) {
             e.printStackTrace();

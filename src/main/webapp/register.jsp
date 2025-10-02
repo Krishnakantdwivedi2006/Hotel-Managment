@@ -1,6 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -54,7 +53,7 @@
 	%>
 			<input class ="login-btn register" type="submit" value="Register"> 
 		<div class = "forget-box">
-		<p>Already have an account ? <a href="login.jsp" style =" color : #cd5907" >Login</a></p>
+		<p>Already have an account ? <a href="login.jsp" style =" color : orange" >Login</a></p>
 		</div>
 		</form>
 		

@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="java.util.*" %>
-<%@ page import="com.kk.*" %>
+<%@ page import="java.util.List, java.util.Map" %>
+<%@ page import="com.kk.DAO" %>
 <html>		
 <head>
     <title>Khana Khajana</title>
@@ -99,7 +99,9 @@
         </div>
 
 <!-- Scripts -->
+
 <script src="js/indexHandler.js?v=2"></script>
+<script src="js/cartHandler.js?v=2"></script>
 
 </body>
 </html>

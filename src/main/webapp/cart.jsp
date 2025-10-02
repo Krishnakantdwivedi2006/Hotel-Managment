@@ -1,17 +1,31 @@
 <%@ page import="java.util.*" %>
+<%@ page import="java.text.DecimalFormat" %>
 <%
-    // Get cart items from session
-    HttpSession userSession= request.getSession(false);
-    List<Map<String, String>> cartItems = (List<Map<String, String>>) userSession.getAttribute("cartItems");
-    if (cartItems == null) {
-        cartItems = new ArrayList<>();
+    DecimalFormat df = new DecimalFormat("0.00");
+    
+    int itemCount = Integer.parseInt(request.getParameter("itemCount"));
+    List<Map<String, String>> cartItems = new ArrayList<>();
+    String[] itemNames = new String[itemCount];
+    int [] itemQty = new int[itemCount];
+
+    for (int i = 0; i < itemCount; i++) {
+        Map<String, String> item = new HashMap<>();
+        item.put("id", request.getParameter("id_" + i));
+        item.put("name", request.getParameter("name_" + i));
+        item.put("price", request.getParameter("price_" + i));
+        item.put("image", request.getParameter("image_" + i));
+        item.put("qty", request.getParameter("quantity_" + i));
+        cartItems.add(item);
+        itemNames[i] = request.getParameter("name_" + i);
+        itemQty[i] =Integer.parseInt(request.getParameter("quantity_" + i));
+        
     }
 
-    int subTotal = 0;
-    double grandTotal = 0;
-    double cgst = 0;
-    double sgst = 0;
-    double s_Tax = 0;
+    float subTotal =0;
+    float grandTotal=0;
+    float cgst=0;
+    float sgst=0;
+    float s_Tax=0;
 %>
 
 <html>
@@ -41,17 +55,16 @@ if (!cartItems.isEmpty()) {
     </div>
 
     <%
-        for (Map<String, String> item : cartItems) {
-            double price = Double.parseDouble(item.get("price"));
-            int qty = Integer.parseInt(item.get("qty"));
-            double total = price * qty;
-           
-            subTotal += total;
-            cgst = (subTotal * 2.5) / 100;
-            sgst = cgst;
-            s_Tax = cgst + sgst;
-            grandTotal = subTotal + s_Tax;
-    %>
+         subTotal = 0;
+         for (Map<String, String> item : cartItems) {
+        	 float price = Float.parseFloat(item.get("price"));
+             int qty = Integer.parseInt(item.get("qty"));
+             float total = price * qty;
+             subTotal += total; 
+            
+        %>
+       
+    
     <div class="cart-row">
         <div class="cart-box">
             <img src="<%= item.get("image") %>" 
@@ -69,7 +82,12 @@ if (!cartItems.isEmpty()) {
 
         </div>
     </div>
-    <% } %>
+    <% }
+    cgst = (subTotal * 2.5f) / 100;
+    sgst = cgst;
+    s_Tax = cgst + sgst;
+    grandTotal = subTotal + s_Tax;
+    %>
 
     <div class="cart-row">
         <div class="cart-box">
@@ -80,16 +98,17 @@ if (!cartItems.isEmpty()) {
             <br> Grand Total:
         </div>
         <div class="cart-box" id="totals-box">
-    Rs <span id="subTotal"><%= subTotal %></span>
-    <br>Rs <span id="cgst"><%= cgst %></span>
-    <br>Rs <span id="sgst"><%= sgst %></span>
-    <br>Rs <span id="s_Tax"><%= s_Tax %></span>
-    <br>Rs <span id="grandTotal"><%= grandTotal %></span>
+    Rs <span id="subTotal"><%= df.format(subTotal) %></span>
+<br>Rs <span id="cgst"><%= df.format(cgst) %></span>
+<br>Rs <span id="sgst"><%= df.format(sgst) %></span>
+<br>Rs <span id="s_Tax"><%= df.format(s_Tax) %></span>
+<br>Rs <span id="grandTotal"><%= df.format(grandTotal) %></span>
+
 </div>
 
     </div>
 
-    <form action="PlaceOrderServlet" method="post" class="cart-form">
+    <form action="CartServlet" method="post" class="cart-form">
         <input type="hidden" name="items" value="<%= cartItems.size() %>">
         <input type="hidden" name="bill" value="<%= grandTotal %>">
         <a href="index.jsp" class="add-more-btn">Add More</a>

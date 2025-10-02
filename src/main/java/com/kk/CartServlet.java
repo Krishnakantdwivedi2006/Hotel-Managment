@@ -13,24 +13,49 @@ public class CartServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
         throws ServletException, IOException {
 
-        HttpSession session = request.getSession();
+    	HttpSession session = request.getSession(false);
+        String username = null;
+        String mobile_no = null;
 
-        int itemCount = Integer.parseInt(request.getParameter("itemCount"));
-        List<Map<String, String>> cartItems = new ArrayList<>();
-
-        for (int i = 0; i < itemCount; i++) {
-            Map<String, String> item = new HashMap<>();
-            item.put("id", request.getParameter("id_" + i));
-            item.put("name", request.getParameter("name_" + i));
-            item.put("price", request.getParameter("price_" + i));
-            item.put("image", request.getParameter("image_" + i));
-            item.put("qty", request.getParameter("quantity_" + i));
-            cartItems.add(item);
+        if (session != null) {
+            username = (String) session.getAttribute("username");
+            mobile_no = (String) session.getAttribute("mobile");
         }
 
-        session.setAttribute("cartItems", cartItems);
+        if (username != null && mobile_no != null) {
 
-        RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
-        rd.include(request, response);
+        // get cartItems from session
+        @SuppressWarnings("unchecked")
+		List<Map<String, String>> cartItems = (List<Map<String, String>>) session.getAttribute("cartItems");
+          
+        if (cartItems != null && !cartItems.isEmpty()) {
+            List<Integer> itemIds = new ArrayList<>();
+            List<String> itemNames = new ArrayList<>();
+            List<String> itemImages = new ArrayList<>();
+            List<Integer> itemQty = new ArrayList<>();
+            List<Double> itemPrices = new ArrayList<>();
+
+            for (Map<String, String> item : cartItems) {
+                itemIds.add(Integer.parseInt(item.get("id")));
+                itemNames.add(item.get("name"));
+                itemImages.add(item.get("image"));
+                itemQty.add(Integer.parseInt(item.get("qty")));
+                itemPrices.add(Double.parseDouble(item.get("price")));
+            }
+            
+            session.setAttribute("itemsId", itemIds);
+            session.setAttribute("itemsName", itemNames);
+            session.setAttribute("itemsQty", itemQty);
+            session.setAttribute("itemsImage", itemImages);
+            session.setAttribute("itemsPrice", itemPrices);
+        }
+
+        // forward to payment page
+        RequestDispatcher rd = request.getRequestDispatcher("payment.jsp");
+        rd.forward(request, response);
+    }  else {
+    	RequestDispatcher rd = request.getRequestDispatcher("login.jsp");
+        rd.forward(request, response);
+    }
     }
 }

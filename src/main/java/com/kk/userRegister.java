@@ -37,7 +37,6 @@ public class userRegister extends HttpServlet {
         boolean userSet = DAO.setUser(user);
 
         if (userSet) {
-            // ✅ Make session same as login
             userSession.setAttribute("fullname", fullname);
             userSession.setAttribute("username", username);
             userSession.setAttribute("mobile", mobileStr);

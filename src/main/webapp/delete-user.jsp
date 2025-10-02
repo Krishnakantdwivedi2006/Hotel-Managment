@@ -1,6 +1,5 @@
-<%@ page import="com.kk.*" %>
+<%@ page import="com.kk.DAO" %>
 <%@ page contentType="text/html; charset=UTF-8" language="java" %>
-<!DOCTYPE html>
 <html>
 <head>
     <title>Delete Item</title>

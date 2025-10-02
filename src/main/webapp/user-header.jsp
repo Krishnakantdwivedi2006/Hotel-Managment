@@ -19,14 +19,14 @@
             <span></span><span></span><span></span>
         </button>
     <%
-        } else if ("cart.jsp".equals(from)) {
+        } else if ("cart.jsp".equals(from)||"feedback.jsp".equals(from)) {
     %>
         <button onclick="window.location.href='index.jsp'" class="back-btn">
             <i class="fas fa-arrow-left"></i>
         </button>
-    <%
-        } else {
-        	%>
+   <%
+       } else {
+   %>
         	<button onclick="window.history.back()" class="back-btn">
             <i class="fas fa-arrow-left"></i>
         </button>
@@ -55,12 +55,10 @@
         %>
     </div>
    
-<form action="cart.jsp" style="display:inline;">
-    <button type="submit" id="cartBtn" class="cart-button">
+   <button type="submit" id="cartBtn" onclick="submitCart()" class="cart-button">
         <i class="fas fa-shopping-cart"></i>
         <span class="cart-count" id="cart-count">0</span>
     </button>
-</form>
 
 
     <div class="menu" id="menu">

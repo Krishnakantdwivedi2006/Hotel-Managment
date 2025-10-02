@@ -1,13 +1,15 @@
+// ------------------- Items handler on Index ------------------//
 
 let cart = {};
-function updateCartCount() {
-  let cart = JSON.parse(localStorage.getItem('cart')) || {};
-  let uniqueItemCount = Object.keys(cart).length;
-
-  const cartCountElement = document.getElementById('cart-count');
-  if (cartCountElement) {
-    cartCountElement.textContent = uniqueItemCount;
-  }
+if (localStorage.getItem('cart')) {
+  cart = JSON.parse(localStorage.getItem('cart'));
+  
+  Object.keys(cart).forEach(id => {
+    const qtyInput = document.getElementById('qty_' + id);
+    if (qtyInput) qtyInput.value = cart[id].quantity;
+  });
+  updateCartCount();
+  syncCartWithSession();
 }
 
 function syncCartWithSession() {
@@ -27,65 +29,103 @@ function syncCartWithSession() {
 }
 
 
-if (localStorage.getItem('cart')) {
-  cart = JSON.parse(localStorage.getItem('cart'));
-   Object.keys(cart).forEach(id => {
-      const qtyInput = document.getElementById('qty_' + id);
-      if (qtyInput) qtyInput.value = cart[id].quantity;
-    });
-    updateCartCount();
+document.querySelectorAll('.plus-btn').forEach(button => {
+  button.addEventListener('click', () => { 
+	const id = button.dataset.id;
+	    const name = button.dataset.name;
+	    const price = button.dataset.price;
+	    const image = button.dataset.image;
+
+	    let qtyInput = document.getElementById('qty_' + id);
+	    let qty = parseInt(qtyInput.value) || 0;
+	    qty ++;
+	    qtyInput.value = qty;
+
+	    cart[id] = { id, name, image, price, quantity: qty };
+	    localStorage.setItem('cart', JSON.stringify(cart));
+		
+		updateCartCount();
+		syncCartWithSession();	    
+  });
+});
+
+
+document.querySelectorAll('.minus-btn').forEach(button => {
+  button.addEventListener('click', () => { 
+	const id = button.dataset.id;
+	    let qtyInput = document.getElementById('qty_' + id);
+	    let qty = parseInt(qtyInput.value) || 0;
+	    if (qty > 0){
+			qty--;
+	    qtyInput.value = qty;
+
+	    if (qty === 0) {
+	      delete cart[id];
+	    } else {
+	      const name = button.dataset.name;
+	      const price = button.dataset.price;
+	      const image = button.dataset.image;
+	      cart[id] = { id, name,image, price, quantity: qty };
+	    }
+		}
+	    localStorage.setItem('cart', JSON.stringify(cart));
+		
+		updateCartCount();
+		syncCartWithSession();
+  });
+});
+
+function updateCartCount() {
+  let cart = JSON.parse(localStorage.getItem('cart')) || {};
+  let uniqueItemCount = Object.keys(cart).length;
+
+  const cartCountElement = document.getElementById('cart-count');
+  if (cartCountElement) {
+    cartCountElement.textContent = uniqueItemCount;
   }
+}
 
 document.querySelectorAll('.remove-btn').forEach(button => {
-   button.addEventListener('click', () => { 
- 	const id = button.dataset.id;
- 		    if (cart[id]) {
- 		      delete cart[id];
- 		      localStorage.setItem('cart', JSON.stringify(cart));
- 		    }
-			   
-   });
- });
- 
- function recalcTotals() {
-   let cart = JSON.parse(localStorage.getItem('cart')) || {};
-   let subTotal = 0;
-
-   Object.values(cart).forEach(item => {
-     subTotal += parseFloat(item.price) * item.quantity;
-   });
-
-   let cgst = (subTotal * 2.5) / 100;
-   let sgst = cgst;
-   let s_Tax = cgst + sgst;
-   let grandTotal = subTotal + s_Tax;
-
-   // Update DOM
-   document.getElementById("subTotal").textContent = subTotal.toFixed(2);
-   document.getElementById("cgst").textContent = cgst.toFixed(2);
-   document.getElementById("sgst").textContent = sgst.toFixed(2);
-   document.getElementById("s_Tax").textContent = s_Tax.toFixed(2);
-   document.getElementById("grandTotal").textContent = grandTotal.toFixed(2);
- }
-
- 
- document.querySelectorAll('.remove-btn').forEach(button => {
-    button.addEventListener('click', (e) => { 
-     e.preventDefault(); // ⛔ stop default form submission / page reload
-
+  button.addEventListener('click', () => { 
 	const id = button.dataset.id;
 		    if (cart[id]) {
 		      delete cart[id];
 		      localStorage.setItem('cart', JSON.stringify(cart));
-			  syncCartWithSession(); 
 		    }
+    submitCart();
+	syncCartWithSession();    
+  });
+});
 
-     // Optionally remove the row from DOM instantly
-     const row = button.closest('.cart-row');
-     if (row) row.remove();
+function submitCart() {
 
-     updateCartCount();
-     syncCartWithSession();
-	 recalcTotals(); 
-   });
- });
+const cartItem = JSON.parse(localStorage.getItem('cart'));
+const items = Object.values(cartItem);
+const form = document.createElement('form');
+form.method = 'POST';
+form.action = 'cart.jsp';
+
+items.forEach((item, index) => {
+  for (let key in item) {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = `${key}_${index}`;
+    input.value = item[key];
+    form.appendChild(input);
+  }
+  document.body.appendChild(form);
+  form.submit();
+});
+
+const countInput = document.createElement('input');
+countInput.type = 'hidden';
+countInput.name = 'itemCount';
+countInput.value = items.length;
+form.appendChild(countInput);
+
+document.body.appendChild(form);
+updateCartCount();
+syncCartWithSession();
+form.submit();
+
+}
